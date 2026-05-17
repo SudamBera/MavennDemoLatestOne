@@ -1,0 +1,27 @@
+package com.robotclass;
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+public class TakingScreenshotUsingSelenium {
+	 
+	public static void ScreenshotUsingSelenium() throws IOException {
+		
+		FirefoxDriver driver = new FirefoxDriver();
+		driver.get("https://www.myntra.com/");
+	
+		driver.manage().window().maximize();
+		 
+		File src = driver.getScreenshotAs(OutputType.FILE);
+	
+		 FileUtils.copyFile(src,new File("ScreenshotUsingSelenium.png"));
+		}
+	
+	 public static void main(String[] args) throws IOException {
+		
+		 ScreenshotUsingSelenium();
+	}
+}
